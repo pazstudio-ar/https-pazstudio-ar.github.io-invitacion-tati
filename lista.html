@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Los invitados de la Seño Tati 💖</title>
+<meta name="theme-color" content="#ff2fa6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bowlby+One&family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rosa:#ff2fa6; --rosa-claro:#f7a8c8; --rosa-pastel:#fde0ea; --magenta:#a8195a;
+  --frambuesa:#d63a6b; --verde:#8cc5a2; --amarillo:#f6e27a; --celeste:#9fb9d9;
+  --durazno:#f6c7a8; --tinta:#2a1a22; --papel:#fffafc;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{background:var(--papel);color:var(--tinta);font-family:"Space Mono",ui-monospace,monospace;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:radial-gradient(rgba(168,25,90,.07) 1px,transparent 1px);background-size:14px 14px}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:26px 18px 60px}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.15) rotate(12deg)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.burst{position:absolute;pointer-events:none;z-index:-1}
+.burst svg{display:block;width:100%;height:100%}
+.sticker{position:absolute;z-index:2;pointer-events:none;font-size:2rem;
+  filter:drop-shadow(2px 2px 0 #fff) drop-shadow(-2px -2px 0 #fff) drop-shadow(2px -2px 0 #fff) drop-shadow(-2px 2px 0 #fff) drop-shadow(0 4px 6px rgba(42,26,34,.2));
+  animation:twinkle 4s ease-in-out infinite}
+
+.hi{text-align:center;font-family:"Caveat",cursive;font-size:1.7rem;color:var(--magenta);transform:rotate(-2deg)}
+
+/* letras recortadas */
+.ransom{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 3px;margin:10px 0 4px;line-height:1}
+.ransom .w{display:flex;gap:3px;margin:0 7px}
+.ransom .w span{display:inline-grid;place-items:center;min-width:1.05em;padding:.08em .16em .02em;
+  font-size:clamp(1.7rem,8.4vw,2.7rem);box-shadow:2px 3px 0 rgba(42,26,34,.13);clip-path:polygon(3% 2%,97% 0,100% 96%,1% 100%)}
+.ransom .w span:nth-child(5n+1){font-family:"Bowlby One";background:var(--magenta);color:var(--amarillo);transform:rotate(-4deg)}
+.ransom .w span:nth-child(5n+2){font-family:"Abril Fatface";background:var(--celeste);color:var(--frambuesa);transform:rotate(3deg)}
+.ransom .w span:nth-child(5n+3){font-family:"DM Serif Display";font-style:italic;background:var(--verde);color:var(--rosa-pastel);transform:rotate(-2deg)}
+.ransom .w span:nth-child(5n+4){font-family:"Abril Fatface";background:var(--rosa-claro);color:#9b1c2c;transform:rotate(5deg)}
+.ransom .w span:nth-child(5n+5){font-family:"Bowlby One";background:var(--durazno);color:var(--magenta);transform:rotate(-3deg)}
+
+/* total */
+.total{position:relative;margin:30px auto 0;width:min(100%,330px);text-align:center;padding:24px 16px 20px;
+  background:var(--rosa);color:#fff;border:2px solid var(--tinta);box-shadow:6px 6px 0 var(--tinta);transform:rotate(-1.5deg)}
+.total .num{display:block;font-family:"Bowlby One";font-size:5rem;line-height:1;text-shadow:3px 3px 0 var(--magenta)}
+.total .num.pop{animation:pop .5s ease-out}
+.total .lbl{font-family:"DM Serif Display";font-size:1.35rem}
+.tape{position:absolute;top:-14px;left:50%;width:100px;height:26px;transform:translateX(-50%) rotate(-3deg);
+  background:rgba(246,226,122,.9);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:26px}
+.stat{min-width:0;text-align:center;padding:10px 4px 8px;border:2px solid var(--tinta);background:#fff}
+.stat:nth-child(1){background:var(--amarillo);transform:rotate(2deg)}
+.stat:nth-child(2){background:#d8eee0;transform:rotate(-2deg)}
+.stat:nth-child(3){background:#e9e4e7;transform:rotate(1.5deg)}
+.stat b{display:block;font-family:"Bowlby One";font-size:1.6rem;color:var(--magenta)}
+.stat small{display:block;font-size:.6rem;letter-spacing:.06em;line-height:1.3;text-transform:uppercase}
+
+/* listas */
+.card{position:relative;background:#fff;margin:36px auto 0;padding:24px 18px 18px;border:2px solid var(--tinta);box-shadow:6px 6px 0 var(--verde)}
+.card.no{box-shadow:6px 6px 0 #cbbfc5}
+.card h2{font-family:"Abril Fatface",serif;font-weight:400;font-size:1.6rem;color:var(--magenta);text-align:center;margin-bottom:14px}
+.card.no h2{color:#7a6870}
+ul{list-style:none;display:grid;gap:8px}
+li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:2px solid var(--tinta);background:var(--papel)}
+li:nth-child(odd){transform:rotate(-.4deg)}
+li:nth-child(even){transform:rotate(.4deg)}
+.av{flex:0 0 38px;height:38px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--tinta);
+  font-family:"Bowlby One";font-size:1rem;color:var(--tinta)}
+.who{flex:1;min-width:0}
+.who .n,.who .t{display:block}
+.who .n{font-family:"DM Serif Display",serif;font-size:1.18rem;line-height:1.15;overflow-wrap:anywhere}
+.who .t{font-size:.7rem;opacity:.6;margin-top:2px}
+.badge{flex:0 0 auto;font-family:"Bowlby One";font-size:.95rem;padding:5px 9px;background:var(--rosa);color:#fff;border:2px solid var(--tinta);box-shadow:2px 2px 0 var(--tinta)}
+.card.no li{background:#faf7f8}
+.card.no .who .n,.who .t{display:block}
+.who .n{color:#6d5c64}
+.empty{text-align:center;font-size:.9rem;opacity:.7;padding:8px 0}
+
+.bar{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:30px;flex-wrap:wrap;font-size:.78rem}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 .85rem "Space Mono",monospace;color:var(--tinta);
+  background:#fff;border:2px solid var(--tinta);padding:9px 14px;box-shadow:3px 3px 0 var(--tinta);cursor:pointer}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--tinta)}
+.btn.spin .ic{display:inline-block;animation:spin .8s linear infinite}
+
+.msg{text-align:center;margin-top:40px;line-height:1.6}
+.msg .big{font-size:3rem;display:block}
+footer{text-align:center;margin-top:44px;font-family:"Caveat",cursive;font-size:1.45rem;color:var(--magenta)}
+.loading{opacity:.45}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="burst" style="width:220px;height:220px;top:-40px;left:-110px;animation:spin 60s linear infinite">
+    <svg viewBox="0 0 100 100"><polygon fill="#f7a8c8" points="50,0 58,35 95,20 66,46 100,62 62,62 70,100 50,70 30,100 38,62 0,62 34,46 5,20 42,35"/></svg>
+  </div>
+  <div class="burst" style="width:170px;height:170px;top:180px;right:-80px;animation:spin 70s linear infinite reverse">
+    <svg viewBox="0 0 100 100"><polygon fill="#ff2fa6" opacity=".55" points="50,0 58,35 95,20 66,46 100,62 62,62 70,100 50,70 30,100 38,62 0,62 34,46 5,20 42,35"/></svg>
+  </div>
+
+  <p class="hi">¡Hola, Seño! 💖</p>
+  <h1 class="ransom" aria-label="Tus invitados">
+    <span class="w"><span>T</span><span>U</span><span>S</span></span>
+    <span class="w"><span>I</span><span>N</span><span>V</span><span>I</span><span>T</span><span>A</span><span>D</span><span>O</span><span>S</span></span>
+  </h1>
+
+  <div id="app">
+    <section class="total" aria-live="polite">
+      <div class="tape"></div>
+      <span class="sticker" style="right:-18px;top:-22px;transform:rotate(12deg)">🎉</span>
+      <span class="num" id="total">–</span>
+      <span class="lbl" id="total-lbl">personas confirmadas</span>
+    </section>
+
+    <div class="stats">
+      <div class="stat"><b id="s-grupos">–</b><small>grupos que vienen</small></div>
+      <div class="stat"><b id="s-no">–</b><small>no pueden</small></div>
+      <div class="stat"><b id="s-dias">–</b><small id="s-dias-lbl">días para el festejo</small></div>
+    </div>
+
+    <section class="card" aria-labelledby="h-si">
+      <span class="sticker" style="left:-14px;top:-20px;transform:rotate(-12deg)">🥳</span>
+      <h2 id="h-si">Vienen</h2>
+      <ul id="lista-si"><li class="empty" style="border:0;background:none">Cargando…</li></ul>
+    </section>
+
+    <section class="card no" aria-labelledby="h-no" id="card-no" hidden>
+      <span class="sticker" style="right:-12px;top:-18px;font-size:1.7rem">💌</span>
+      <h2 id="h-no">No pueden</h2>
+      <ul id="lista-no"></ul>
+    </section>
+
+    <div class="bar">
+      <button class="btn" id="refresh" type="button"><span class="ic">🔄</span> Actualizar</button>
+      <span id="updated"></span>
+    </div>
+  </div>
+
+  <footer>🍎✏️🎓<br>sábado 5/12 · 21:30 hs</footer>
+</main>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwl2jehgIvPqxjpo7ePuQBFRrPpaowm_3CUo8fSMCzVDfxklOK9daRJiubUdP9DkfBNrg/exec";
+const EVENTO = new Date("2026-12-05T21:30:00-03:00");
+const KEY = new URLSearchParams(location.search).get("k") || "";
+const COLORES = ["#f7a8c8","#f6e27a","#8cc5a2","#9fb9d9","#f6c7a8","#fde0ea"];
+
+const $ = id => document.getElementById(id);
+let ultimoTotal = null;
+
+function esc(t){ const d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+function iniciales(n){
+  const p = n.replace(/[^\p{L}\s]/gu," ").trim().split(/\s+/).filter(w => !/^(y|e)$/i.test(w));
+  return ((p[0]||"?")[0] + (p[1] ? p[1][0] : "")).toUpperCase();
+}
+function cuando(iso){
+  if (!iso) return "";
+  const d = new Date(iso), s = (Date.now() - d) / 1000;
+  if (s < 60) return "recién";
+  if (s < 3600) return "hace " + Math.floor(s/60) + " min";
+  if (s < 86400) return "hace " + Math.floor(s/3600) + " h";
+  return d.toLocaleDateString("es-AR", { weekday:"short", day:"numeric", month:"numeric" });
+}
+
+/* si alguien confirmó dos veces con el mismo nombre, vale la última respuesta */
+function unicos(lista){
+  const m = new Map();
+  lista.forEach(i => m.set(i.nombre.toLowerCase().replace(/\s+/g," "), i));
+  return [...m.values()];
+}
+
+function fila(i, idx, si){
+  const color = COLORES[idx % COLORES.length];
+  return `<li>
+    <span class="av" style="background:${si ? color : "#eee"}">${esc(iniciales(i.nombre))}</span>
+    <span class="who"><span class="n">${esc(i.nombre)}</span><span class="t">${cuando(i.fecha)}</span></span>
+    ${si ? `<span class="badge">×${i.personas}</span>` : ""}
+  </li>`;
+}
+
+function dias(){
+  const ms = EVENTO - new Date();
+  if (ms <= 0){ $("s-dias").textContent = "🎉"; $("s-dias-lbl").textContent = "¡es hoy!"; return; }
+  $("s-dias").textContent = Math.ceil(ms / 864e5);
+}
+
+function render(invitados){
+  const todos = unicos(invitados).sort((a,b) => (b.fecha||"").localeCompare(a.fecha||""));
+  const si = todos.filter(i => i.asiste === "Sí");
+  const no = todos.filter(i => i.asiste !== "Sí");
+  const total = si.reduce((s,i) => s + (i.personas || 1), 0);
+
+  const el = $("total");
+  el.textContent = total;
+  if (ultimoTotal !== null && total !== ultimoTotal){ el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+  ultimoTotal = total;
+  $("total-lbl").textContent = total === 1 ? "persona confirmada" : "personas confirmadas";
+  $("s-grupos").textContent = si.length;
+  $("s-no").textContent = no.length;
+
+  $("lista-si").innerHTML = si.length
+    ? si.map((i,k) => fila(i,k,true)).join("")
+    : '<li class="empty" style="border:0;background:none">Todavía nadie confirmó… ¡ya van a llegar! 💌</li>';
+  $("card-no").hidden = !no.length;
+  $("lista-no").innerHTML = no.map((i,k) => fila(i,k,false)).join("");
+
+  $("updated").textContent = "Actualizado " + new Date().toLocaleTimeString("es-AR", { hour:"2-digit", minute:"2-digit" });
+}
+
+async function cargar(){
+  const b = $("refresh");
+  b.classList.add("spin");
+  try{
+    const r = await fetch(SCRIPT_URL + "?k=" + encodeURIComponent(KEY) + "&t=" + Date.now());
+    const data = await r.json();
+    if (!data.ok){
+      $("app").innerHTML = '<div class="msg"><span class="big">🔒</span>Esta lista es solo para la Seño.<br>Pedile el link completo a Alan 😉</div>';
+      return false;
+    }
+    render(data.invitados || []);
+  } catch(e){
+    console.error(e);
+    $("updated").textContent = "No se pudo actualizar, probá de nuevo";
+  } finally {
+    b.classList.remove("spin");
+  }
+  return true;
+}
+
+dias();
+$("refresh").addEventListener("click", cargar);
+cargar().then(ok => { if (ok) setInterval(() => { if (!document.hidden) cargar(); }, 60000); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && $("refresh")) cargar(); });
+</script>
+</body>
+</html>
