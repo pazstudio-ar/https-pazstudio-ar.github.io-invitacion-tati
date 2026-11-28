@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡La Seño Tati se recibió! · Picada sábado 5/12</title>
+<meta name="description" content="Festejamos que Tati se recibió de docente de nivel inicial. Sábado 5 de diciembre, 21:30 hs. ¡Confirmá tu asistencia!">
+<meta property="og:title" content="¡La Seño Tati se recibió! 🎓💖">
+<meta property="og:description" content="Picada de festejo · Sábado 5/12 · 21:30 hs · Confirmá antes del miércoles 2">
+<meta property="og:image" content="img/soy-seno.jpg">
+<meta name="theme-color" content="#ff2fa6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bowlby+One&family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* ============ CONFIGURACIÓN ============ */
+:root{
+  --rosa:#ff2fa6; --rosa-claro:#f7a8c8; --rosa-pastel:#fde0ea; --magenta:#a8195a;
+  --frambuesa:#d63a6b; --verde:#8cc5a2; --amarillo:#f6e27a; --celeste:#9fb9d9;
+  --durazno:#f6c7a8; --tinta:#2a1a22; --papel:#fffafc;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{
+  background:var(--papel);
+  color:var(--tinta);
+  font-family:"Space Mono",ui-monospace,monospace;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+/* textura de papel suave */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:radial-gradient(rgba(168,25,90,.07) 1px,transparent 1px);
+  background-size:14px 14px;
+}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 18px 60px}
+
+/* ============ ESTRELLAS DE FONDO ============ */
+.burst{position:absolute;pointer-events:none;z-index:-1}
+.burst svg{display:block;width:100%;height:100%}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.15) rotate(12deg)}}
+
+/* ============ HERO ============ */
+.hero{position:relative;padding-top:22px;text-align:center}
+.hero-stage{position:relative;padding:26px 0 6px;isolation:isolate}
+.hero-stage .deco{position:absolute;pointer-events:none;z-index:-1}
+.hero-stage .deco svg{display:block;width:100%;height:100%}
+.hero-stage .blob{
+  left:50%;top:50%;width:min(88%,360px);aspect-ratio:1;transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:radial-gradient(circle,#ffe3ef 0 55%,transparent 56%),
+             repeating-conic-gradient(#fbd0e1 0 8deg,transparent 8deg 16deg);
+  -webkit-mask:radial-gradient(circle,#000 70%,transparent 71%);mask:radial-gradient(circle,#000 70%,transparent 71%);
+}
+.sticker{position:absolute;z-index:2;pointer-events:none;font-size:2rem;
+  filter:drop-shadow(0 0 0 #fff) drop-shadow(2px 2px 0 #fff) drop-shadow(-2px -2px 0 #fff) drop-shadow(2px -2px 0 #fff) drop-shadow(-2px 2px 0 #fff) drop-shadow(0 4px 6px rgba(42,26,34,.2));
+  animation:twinkle 4s ease-in-out infinite}
+.sparkle{position:absolute;z-index:2;pointer-events:none;color:var(--rosa);animation:twinkle 3s ease-in-out infinite}
+.chip{
+  position:absolute;z-index:2;font:700 .7rem "Space Mono",monospace;letter-spacing:.08em;
+  padding:5px 9px;border:2px solid var(--tinta);background:var(--amarillo);
+  box-shadow:2px 2px 0 var(--tinta);
+}
+.hero-photo{
+  position:relative;width:min(58%,240px);margin:0 auto;
+  background:#fff;padding:8px;
+  box-shadow:0 8px 20px rgba(42,26,34,.18);
+  transform:rotate(-3deg);
+}
+.hero-photo .tape{top:-12px;width:80px;height:24px;background:rgba(247,168,200,.85)}
+.hero-img{width:100%;display:block}
+.kicker{
+  display:inline-block;margin-top:14px;
+  font-family:"Caveat",cursive;font-size:1.65rem;color:var(--magenta);
+  transform:rotate(-2deg);
+}
+
+/* ============ LETRAS RECORTADAS ============ */
+.ransom{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 3px;margin:22px 0 8px;line-height:1}
+.ransom .w{display:flex;gap:3px;margin:0 7px}
+.ransom .w span{
+  display:inline-grid;place-items:center;
+  min-width:1.05em;padding:.08em .16em .02em;
+  font-size:clamp(1.8rem,8.6vw,3rem);
+  box-shadow:2px 3px 0 rgba(42,26,34,.13);
+  clip-path:polygon(3% 2%,97% 0,100% 96%,1% 100%);
+}
+.ransom .w span:nth-child(5n+1){font-family:"Bowlby One";background:var(--magenta);color:var(--amarillo);transform:rotate(-4deg)}
+.ransom .w span:nth-child(5n+2){font-family:"Abril Fatface";background:var(--celeste);color:var(--frambuesa);transform:rotate(3deg)}
+.ransom .w span:nth-child(5n+3){font-family:"DM Serif Display";font-style:italic;background:var(--verde);color:var(--rosa-pastel);transform:rotate(-2deg)}
+.ransom .w span:nth-child(5n+4){font-family:"Abril Fatface";background:var(--rosa-claro);color:#9b1c2c;transform:rotate(5deg)}
+.ransom .w span:nth-child(5n+5){font-family:"Bowlby One";background:var(--durazno);color:var(--magenta);transform:rotate(-3deg)}
+
+.lead{
+  text-align:center;font-size:1rem;line-height:1.65;margin:14px auto 0;max-width:440px;
+}
+.lead strong{background:linear-gradient(transparent 55%,var(--amarillo) 55%);padding:0 2px}
+
+/* ============ TARJETAS DE PAPEL ============ */
+.card{
+  position:relative;background:#fff;margin:34px auto 0;padding:26px 22px 24px;
+  border:2px solid var(--tinta);
+  box-shadow:6px 6px 0 var(--rosa);
+}
+.card.tilt-l{transform:rotate(-1.2deg)}
+.card.tilt-r{transform:rotate(1deg)}
+.tape{
+  position:absolute;top:-14px;left:50%;width:110px;height:28px;
+  transform:translateX(-50%) rotate(-3deg);
+  background:rgba(246,226,122,.85);
+  box-shadow:0 1px 2px rgba(0,0,0,.1);
+}
+.card h2{
+  font-family:"Abril Fatface",serif;font-weight:400;font-size:1.75rem;
+  color:var(--magenta);margin-bottom:14px;text-align:center;
+}
+
+/* detalles */
+.details{display:grid;gap:14px}
+.detail{display:flex;gap:14px;align-items:flex-start}
+.detail .ico{
+  flex:0 0 46px;height:46px;display:grid;place-items:center;font-size:1.4rem;
+  background:var(--rosa-pastel);border:2px solid var(--tinta);border-radius:50%;
+}
+.detail .lbl{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--frambuesa);font-weight:700}
+.detail .val{font-family:"DM Serif Display",serif;font-size:1.35rem;line-height:1.2}
+.detail .sub{font-size:.85rem;opacity:.75;margin-top:2px}
+
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;justify-content:center}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font:700 .85rem "Space Mono",monospace;text-decoration:none;color:var(--tinta);
+  background:#fff;border:2px solid var(--tinta);padding:10px 14px;
+  box-shadow:3px 3px 0 var(--tinta);transition:transform .12s,box-shadow .12s;
+  cursor:pointer;
+}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--tinta)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--tinta)}
+
+/* countdown */
+.countdown{display:flex;justify-content:center;gap:10px;margin-top:6px}
+.cd{
+  text-align:center;min-width:66px;padding:10px 6px 8px;
+  background:var(--rosa-pastel);border:2px solid var(--tinta);
+}
+.cd:nth-child(2){background:var(--amarillo);transform:rotate(2deg)}
+.cd:nth-child(3){background:#d8eee0;transform:rotate(-2deg)}
+.cd b{display:block;font-family:"Bowlby One";font-size:1.7rem;color:var(--magenta)}
+.cd small{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+
+/* polaroid */
+.polaroid{
+  position:relative;width:min(84%,360px);margin:46px auto 0;
+  background:#fff;padding:12px 12px 52px;
+  box-shadow:0 10px 26px rgba(42,26,34,.22);
+  transform:rotate(2.5deg);
+}
+.polaroid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.polaroid figcaption{
+  position:absolute;left:0;right:0;bottom:10px;text-align:center;
+  font-family:"Caveat",cursive;font-size:1.6rem;color:var(--magenta);
+}
+.polaroid .tape{top:-12px;width:90px;background:rgba(247,168,200,.85)}
+
+/* bebida */
+.bring{
+  text-align:center;margin:40px auto 0;max-width:420px;
+  font-family:"DM Serif Display",serif;font-size:1.4rem;line-height:1.35;
+}
+.bring .emoji{font-size:2.2rem;display:block;margin-bottom:4px}
+.bring em{color:var(--frambuesa)}
+
+/* ============ FORMULARIO ============ */
+#rsvp{scroll-margin-top:20px}
+.deadline{
+  display:block;text-align:center;font-size:.85rem;margin:-4px 0 18px;
+}
+.deadline b{background:var(--rosa);color:#fff;padding:2px 7px}
+label.f{display:block;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}
+input[type=text]{
+  width:100%;font:1.05rem "Space Mono",monospace;color:var(--tinta);
+  padding:13px 14px;border:2px solid var(--tinta);background:var(--papel);
+  outline:none;border-radius:0;
+}
+input[type=text]:focus{background:#fff;box-shadow:3px 3px 0 var(--rosa)}
+.hint{font-size:.75rem;opacity:.7;margin-top:6px}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice label{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  min-height:92px;padding:12px 8px;text-align:center;cursor:pointer;
+  border:2px solid var(--tinta);background:#fff;
+  font-family:"DM Serif Display",serif;font-size:1.12rem;line-height:1.15;
+  transition:transform .12s,background .12s,box-shadow .12s;
+}
+.choice label .e{font-size:1.7rem}
+.choice input:checked + label{box-shadow:4px 4px 0 var(--tinta);transform:translate(-2px,-2px)}
+#si:checked + label{background:var(--rosa-claro)}
+#no:checked + label{background:#e7e2e5}
+.choice input:focus-visible + label{outline:3px solid var(--rosa);outline-offset:2px}
+
+.submit{
+  width:100%;margin-top:22px;padding:16px;
+  font:400 1.25rem "Bowlby One",sans-serif;letter-spacing:.04em;color:#fff;
+  background:var(--rosa);border:2px solid var(--tinta);box-shadow:5px 5px 0 var(--tinta);
+  cursor:pointer;transition:transform .12s,box-shadow .12s;
+}
+.submit:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--tinta)}
+.submit:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--tinta)}
+.submit[disabled]{opacity:.6;cursor:wait}
+.err{color:#b0102e;font-size:.85rem;margin-top:12px;text-align:center;min-height:1.2em}
+
+.thanks{display:none;text-align:center;padding:8px 0}
+.thanks .big{font-size:3rem;display:block}
+.thanks h3{font-family:"Abril Fatface",serif;font-weight:400;font-size:1.8rem;color:var(--magenta);margin:6px 0 8px}
+.thanks p{line-height:1.6}
+.thanks button{margin-top:16px}
+
+footer{text-align:center;margin-top:50px;font-family:"Caveat",cursive;font-size:1.45rem;color:var(--magenta)}
+
+/* confetti */
+.confetti{position:fixed;top:-20px;z-index:50;pointer-events:none;width:10px;height:14px}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+  <!-- estrellas decorativas -->
+  <div class="burst" style="width:240px;height:240px;top:640px;left:-120px;animation:spin 60s linear infinite">
+    <svg viewBox="0 0 100 100"><polygon fill="#f7a8c8" points="50,0 58,35 95,20 66,46 100,62 62,62 70,100 50,70 30,100 38,62 0,62 34,46 5,20 42,35"/></svg>
+  </div>
+  <div class="burst" style="width:180px;height:180px;top:1150px;right:-80px;animation:spin 80s linear infinite reverse">
+    <svg viewBox="0 0 100 100"><polygon fill="#ff2fa6" opacity=".55" points="50,0 58,35 95,20 66,46 100,62 62,62 70,100 50,70 30,100 38,62 0,62 34,46 5,20 42,35"/></svg>
+  </div>
+  <div class="burst" style="width:200px;height:200px;top:1900px;left:-90px;animation:spin 70s linear infinite">
+    <svg viewBox="0 0 100 100"><polygon fill="#d63a6b" opacity=".35" points="50,0 58,35 95,20 66,46 100,62 62,62 70,100 50,70 30,100 38,62 0,62 34,46 5,20 42,35"/></svg>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="hero-stage">
+      <div class="deco blob"></div>
+      <div class="deco" style="width:170px;height:170px;left:-14px;top:30px;animation:spin 50s linear infinite"><svg viewBox="0 0 100 100"><polygon fill="#f7a8c8" points="50,0 58,35 95,20 66,46 100,62 62,62 70,100 50,70 30,100 38,62 0,62 34,46 5,20 42,35"/></svg></div>
+      <div class="deco" style="width:150px;height:150px;right:-10px;top:140px;animation:spin 40s linear infinite reverse"><svg viewBox="0 0 100 100"><polygon fill="#ff2fa6" points="50,0 58,35 95,20 66,46 100,62 62,62 70,100 50,70 30,100 38,62 0,62 34,46 5,20 42,35"/></svg></div>
+      <div class="deco" style="width:90px;height:90px;left:22px;bottom:10px;animation:spin 30s linear infinite"><svg viewBox="0 0 100 100"><polygon fill="#d63a6b" points="50,0 57,32 85,15 68,43 100,50 68,57 85,85 57,68 50,100 43,68 15,85 32,57 0,50 32,43 15,15 43,32"/></svg></div>
+      <div class="deco" style="width:70px;height:70px;right:40px;top:6px;animation:spin 35s linear infinite reverse"><svg viewBox="0 0 100 100"><polygon fill="#8cc5a2" points="50,0 57,32 85,15 68,43 100,50 68,57 85,85 57,68 50,100 43,68 15,85 32,57 0,50 32,43 15,15 43,32"/></svg></div>
+      <div class="deco" style="width:60px;height:60px;right:18px;bottom:30px;animation:spin 25s linear infinite"><svg viewBox="0 0 100 100"><polygon fill="#f6e27a" points="50,0 57,32 85,15 68,43 100,50 68,57 85,85 57,68 50,100 43,68 15,85 32,57 0,50 32,43 15,15 43,32"/></svg></div>
+      <span class="sticker" style="left:6%;top:42%;transform:rotate(-12deg)">🍎</span>
+      <span class="sticker" style="right:7%;top:8%;animation-delay:-1s">✏️</span>
+      <span class="sticker" style="right:4%;bottom:12%;animation-delay:-2s">🖍️</span>
+      <span class="sticker" style="left:12%;top:4%;font-size:1.7rem;animation-delay:-3s">🌈</span>
+      <span class="sparkle" style="left:30%;top:2%"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 0c.7 6.3 5 11 12 12-7 .9-11.3 5.7-12 12-.7-6.3-5-11.1-12-12 7-1 11.3-5.7 12-12z"/></svg></span>
+      <span class="sparkle" style="right:22%;bottom:2%;color:var(--magenta);animation-delay:-1.5s"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M12 0c.7 6.3 5 11 12 12-7 .9-11.3 5.7-12 12-.7-6.3-5-11.1-12-12 7-1 11.3-5.7 12-12z"/></svg></span>
+      <span class="sparkle" style="left:4%;bottom:26%;color:#c9a227;animation-delay:-.7s"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 0c.7 6.3 5 11 12 12-7 .9-11.3 5.7-12 12-.7-6.3-5-11.1-12-12 7-1 11.3-5.7 12-12z"/></svg></span>
+      <span class="chip" style="left:4%;bottom:4%;transform:rotate(-6deg)">ABC</span>
+      <span class="chip" style="right:6%;top:46%;background:var(--celeste);transform:rotate(8deg)">123</span>
+      <div class="hero-photo"><div class="tape"></div><img class="hero-img" src="img/soy-seno.jpg" alt="Tati de chiquita con el texto 'Soy Seño'"></div>
+    </div>
+    <span class="kicker">de chiquita ya lo sabía…</span>
+
+    <h1 class="ransom" aria-label="¡Se recibió!">
+      <span class="w"><span>¡</span><span>S</span><span>E</span></span>
+      <span class="w"><span>R</span><span>E</span><span>C</span><span>I</span><span>B</span><span>I</span><span>Ó</span><span>!</span></span>
+    </h1>
+
+    <p class="lead">
+      <strong>Tati</strong> ya es oficialmente <strong>Seño</strong> 🎓💖<br>
+      Docente de Nivel Inicial. ¡Y lo vamos a festejar con una picada!
+    </p>
+  </header>
+
+  <!-- ============ CUÁNDO Y DÓNDE ============ -->
+  <section class="card tilt-l" aria-labelledby="h-cuando">
+    <div class="tape"></div>
+    <h2 id="h-cuando">¿Cuándo y dónde?</h2>
+    <div class="details">
+      <div class="detail">
+        <div class="ico">📅</div>
+        <div><div class="lbl">Cuándo</div><div class="val">Sábado 5 de diciembre</div></div>
+      </div>
+      <div class="detail">
+        <div class="ico">⏰</div>
+        <div><div class="lbl">Hora</div><div class="val">21:30 hs</div></div>
+      </div>
+      <div class="detail">
+        <div class="ico">📍</div>
+        <div><div class="lbl">Dónde</div><div class="val">Gral. Arenales 35</div><div class="sub">Avellaneda, Buenos Aires · SUM del edificio</div></div>
+      </div>
+    </div>
+    <div class="btns">
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=General+Arenales+35%2C+Avellaneda%2C+Buenos+Aires" target="_blank" rel="noopener">🗺️ Cómo llegar</a>
+      <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Festejo%20Se%C3%B1o%20Tati%20%F0%9F%8E%93&dates=20261205T213000/20261206T030000&ctz=America/Argentina/Buenos_Aires&location=Gral.%20Arenales%2035%2C%20Avellaneda%2C%20Buenos%20Aires&details=Picada%20para%20festejar%20que%20Tati%20se%20recibi%C3%B3.%20Tra%C3%A9%20lo%20que%20vayas%20a%20tomar%20%F0%9F%A5%82" target="_blank" rel="noopener">➕ Agendar</a>
+    </div>
+  </section>
+
+  <!-- ============ CUENTA REGRESIVA ============ -->
+  <section class="card tilt-r" aria-label="Cuenta regresiva" style="box-shadow:6px 6px 0 var(--verde)">
+    <h2 style="font-size:1.4rem;margin-bottom:12px">Faltan…</h2>
+    <div class="countdown" id="countdown">
+      <div class="cd"><b id="cd-d">–</b><small>días</small></div>
+      <div class="cd"><b id="cd-h">–</b><small>horas</small></div>
+      <div class="cd"><b id="cd-m">–</b><small>min</small></div>
+    </div>
+  </section>
+
+  <!-- ============ FOTO ============ -->
+  <figure class="polaroid">
+    <div class="tape"></div>
+    <img src="img/tati-recibida.jpg" alt="Tati festejando que se recibió, con un cartel que dice Seño Tati" loading="lazy">
+    <figcaption>¡Seño Tati! ✨</figcaption>
+  </figure>
+
+  <!-- ============ QUÉ TRAER ============ -->
+  <p class="bring">
+    <span class="emoji">🧀🥖🍷</span>
+    La picada la ponemos nosotros.<br>
+    <em>Vos traé lo que vayas a tomar.</em>
+  </p>
+
+  <!-- ============ RSVP ============ -->
+  <section class="card" id="rsvp" aria-labelledby="h-rsvp" style="box-shadow:6px 6px 0 var(--magenta);margin-top:44px">
+    <div class="tape" style="background:rgba(140,197,162,.85)"></div>
+    <h2 id="h-rsvp">¿Venís?</h2>
+    <span class="deadline">Confirmá antes del <b>miércoles 2/12</b></span>
+
+    <form id="form" novalidate>
+      <label class="f" for="nombre">Tu nombre</label>
+      <input type="text" id="nombre" name="nombre" autocomplete="name" placeholder="Ej: Caro y Martín" maxlength="80" required>
+      <p class="hint">Si venís con alguien, ponelo también 😉</p>
+
+      <div class="choice" role="radiogroup" aria-label="¿Asistís?">
+        <input type="radio" name="asiste" id="si" value="Sí">
+        <label for="si"><span class="e">🥳</span>¡Sí, voy!</label>
+        <input type="radio" name="asiste" id="no" value="No">
+        <label for="no"><span class="e">🥲</span>No puedo</label>
+      </div>
+
+      <button class="submit" type="submit" id="btn">CONFIRMAR</button>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+
+    <div class="thanks" id="thanks" aria-live="polite">
+      <span class="big" id="th-emoji">🎉</span>
+      <h3 id="th-title">¡Gracias!</h3>
+      <p id="th-text"></p>
+      <button class="btn" id="again" type="button">Cambiar mi respuesta</button>
+    </div>
+  </section>
+
+  <footer>con amor, para la Seño más linda 💖</footer>
+</main>
+
+<script>
+/* =====================================================================
+   PEGÁ ACÁ LA URL DE TU GOOGLE APPS SCRIPT (termina en /exec)
+   ===================================================================== */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwl2jehgIvPqxjpo7ePuQBFRrPpaowm_3CUo8fSMCzVDfxklOK9daRJiubUdP9DkfBNrg/exec";
+
+/* ---------- cuenta regresiva ---------- */
+const EVENTO = new Date("2026-12-05T21:30:00-03:00");
+function tick(){
+  const ms = EVENTO - new Date();
+  if (ms <= 0){
+    document.getElementById("countdown").innerHTML =
+      '<div class="cd" style="min-width:200px"><b>¡Es hoy!</b><small>nos vemos 🎉</small></div>';
+    return;
+  }
+  const d = Math.floor(ms/864e5), h = Math.floor(ms/36e5)%24, m = Math.floor(ms/6e4)%60;
+  document.getElementById("cd-d").textContent = d;
+  document.getElementById("cd-h").textContent = h;
+  document.getElementById("cd-m").textContent = m;
+}
+tick(); setInterval(tick, 30000);
+
+/* ---------- formulario ---------- */
+const form = document.getElementById("form");
+const btn = document.getElementById("btn");
+const err = document.getElementById("err");
+const thanks = document.getElementById("thanks");
+
+function store(k,v){ try{ v===null ? localStorage.removeItem(k) : localStorage.setItem(k,v) }catch(e){} }
+function read(k){ try{ return localStorage.getItem(k) }catch(e){ return null } }
+
+function showThanks(nombre, asiste){
+  form.style.display = "none";
+  thanks.style.display = "block";
+  const primer = nombre.split(/[ ,]/)[0];
+  if (asiste === "Sí"){
+    document.getElementById("th-emoji").textContent = "🎉";
+    document.getElementById("th-title").textContent = "¡Genial, " + primer + "!";
+    document.getElementById("th-text").innerHTML =
+      "Te esperamos el <b>sábado 5 a las 21:30</b>.<br>No te olvides de traer lo que vayas a tomar 🥂";
+    confetti();
+  } else {
+    document.getElementById("th-emoji").textContent = "💌";
+    document.getElementById("th-title").textContent = "¡Gracias por avisar!";
+    document.getElementById("th-text").textContent = "Te vamos a extrañar, " + primer + ". ¡Brindamos por vos!";
+  }
+}
+
+document.getElementById("again").addEventListener("click", () => {
+  thanks.style.display = "none";
+  form.style.display = "block";
+  store("rsvp-tati", null);
+});
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  err.textContent = "";
+  const nombre = form.nombre.value.trim();
+  const sel = form.querySelector('input[name="asiste"]:checked');
+  if (!nombre){ err.textContent = "Escribí tu nombre 🙂"; form.nombre.focus(); return; }
+  if (!sel){ err.textContent = "Elegí si venís o no 🙂"; return; }
+
+  btn.disabled = true; btn.textContent = "ENVIANDO…";
+  try{
+    if (!SCRIPT_URL) throw new Error("Falta configurar SCRIPT_URL");
+    const body = new URLSearchParams({ nombre, asiste: sel.value });
+    await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body });
+    store("rsvp-tati", JSON.stringify({ nombre, asiste: sel.value }));
+    showThanks(nombre, sel.value);
+  } catch(ex){
+    console.error(ex);
+    err.textContent = "Uy, no se pudo enviar. Probá de nuevo en un ratito.";
+  } finally {
+    btn.disabled = false; btn.textContent = "CONFIRMAR";
+  }
+});
+
+/* si ya confirmó desde este celu, mostrarle su respuesta */
+const prev = read("rsvp-tati");
+if (prev){ try{ const p = JSON.parse(prev); showThanks(p.nombre, p.asiste); }catch(e){} }
+
+/* ---------- confetti ---------- */
+function confetti(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const colors = ["#ff2fa6","#f7a8c8","#f6e27a","#8cc5a2","#9fb9d9","#d63a6b"];
+  for (let i = 0; i < 90; i++){
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random()*100 + "vw";
+    c.style.background = colors[i % colors.length];
+    c.style.borderRadius = Math.random() > .5 ? "50%" : "2px";
+    c.style.animation = `fall ${2.2 + Math.random()*2}s ${Math.random()*.6}s linear forwards`;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+}
+</script>
+</body>
+</html>
