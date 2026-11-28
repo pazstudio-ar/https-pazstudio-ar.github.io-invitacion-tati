@@ -202,6 +202,12 @@ input[type=text]:focus{background:#fff;box-shadow:3px 3px 0 var(--rosa)}
 #no:checked + label{background:#e7e2e5}
 .choice input:focus-visible + label{outline:3px solid var(--rosa);outline-offset:2px}
 
+.qty{display:none;margin-top:20px;text-align:center}
+.qty.show{display:block}
+.stepper{display:inline-flex;align-items:stretch;border:2px solid var(--tinta);box-shadow:3px 3px 0 var(--tinta);background:#fff}
+.stepper button{width:54px;font:400 1.6rem "Bowlby One",sans-serif;background:var(--rosa-pastel);border:0;cursor:pointer;color:var(--magenta)}
+.stepper button:active{background:var(--rosa-claro)}
+.stepper output{min-width:120px;display:grid;place-items:center;padding:8px 6px;border-left:2px solid var(--tinta);border-right:2px solid var(--tinta);font-family:"DM Serif Display",serif;font-size:1.25rem}
 .submit{
   width:100%;margin-top:22px;padding:16px;
   font:400 1.25rem "Bowlby One",sans-serif;letter-spacing:.04em;color:#fff;
@@ -345,6 +351,15 @@ footer{text-align:center;margin-top:50px;font-family:"Caveat",cursive;font-size:
         <label for="no"><span class="e">🥲</span>No puedo</label>
       </div>
 
+      <div class="qty" id="qty">
+        <label class="f" id="qty-lbl">¿Cuántos son en total?</label>
+        <div class="stepper" role="group" aria-labelledby="qty-lbl">
+          <button type="button" id="menos" aria-label="Uno menos">−</button>
+          <output id="cant" aria-live="polite">Voy solo/a</output>
+          <button type="button" id="mas" aria-label="Uno más">+</button>
+        </div>
+      </div>
+
       <button class="submit" type="submit" id="btn">CONFIRMAR</button>
       <p class="err" id="err" role="alert"></p>
     </form>
@@ -391,7 +406,7 @@ const thanks = document.getElementById("thanks");
 function store(k,v){ try{ v===null ? localStorage.removeItem(k) : localStorage.setItem(k,v) }catch(e){} }
 function read(k){ try{ return localStorage.getItem(k) }catch(e){ return null } }
 
-function showThanks(nombre, asiste){
+function showThanks(nombre, asiste, n){
   form.style.display = "none";
   thanks.style.display = "block";
   const primer = nombre.split(/[ ,]/)[0];
@@ -399,7 +414,8 @@ function showThanks(nombre, asiste){
     document.getElementById("th-emoji").textContent = "🎉";
     document.getElementById("th-title").textContent = "¡Genial, " + primer + "!";
     document.getElementById("th-text").innerHTML =
-      "Te esperamos el <b>sábado 5 a las 21:30</b>.<br>No te olvides de traer lo que vayas a tomar 🥂";
+      (n > 1 ? "Los esperamos a los <b>" + n + "</b> el <b>sábado 5 a las 21:30</b>.<br>" : "Te esperamos el <b>sábado 5 a las 21:30</b>.<br>") +
+      "No te olvides de traer lo que vayas a tomar 🥂";
     confetti();
   } else {
     document.getElementById("th-emoji").textContent = "💌";
@@ -414,6 +430,16 @@ document.getElementById("again").addEventListener("click", () => {
   store("rsvp-tati", null);
 });
 
+/* ---------- cantidad de personas ---------- */
+let personas = 1;
+const qty = document.getElementById("qty"), cant = document.getElementById("cant");
+function renderCant(){ cant.textContent = personas === 1 ? "Voy solo/a" : "Somos " + personas; }
+document.getElementById("mas").addEventListener("click", () => { if (personas < 10){ personas++; renderCant(); } });
+document.getElementById("menos").addEventListener("click", () => { if (personas > 1){ personas--; renderCant(); } });
+form.querySelectorAll('input[name="asiste"]').forEach(r => r.addEventListener("change", () => {
+  qty.classList.toggle("show", form.querySelector("#si").checked);
+}));
+
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   err.textContent = "";
@@ -425,10 +451,11 @@ form.addEventListener("submit", async (e) => {
   btn.disabled = true; btn.textContent = "ENVIANDO…";
   try{
     if (!SCRIPT_URL) throw new Error("Falta configurar SCRIPT_URL");
-    const body = new URLSearchParams({ nombre, asiste: sel.value });
+    const cantidad = sel.value === "Sí" ? personas : 0;
+    const body = new URLSearchParams({ nombre, asiste: sel.value, personas: cantidad });
     await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body });
-    store("rsvp-tati", JSON.stringify({ nombre, asiste: sel.value }));
-    showThanks(nombre, sel.value);
+    store("rsvp-tati", JSON.stringify({ nombre, asiste: sel.value, personas: cantidad }));
+    showThanks(nombre, sel.value, cantidad);
   } catch(ex){
     console.error(ex);
     err.textContent = "Uy, no se pudo enviar. Probá de nuevo en un ratito.";
@@ -439,7 +466,7 @@ form.addEventListener("submit", async (e) => {
 
 /* si ya confirmó desde este celu, mostrarle su respuesta */
 const prev = read("rsvp-tati");
-if (prev){ try{ const p = JSON.parse(prev); showThanks(p.nombre, p.asiste); }catch(e){} }
+if (prev){ try{ const p = JSON.parse(prev); showThanks(p.nombre, p.asiste, p.personas || 1); }catch(e){} }
 
 /* ---------- confetti ---------- */
 function confetti(){
